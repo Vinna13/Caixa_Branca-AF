@@ -1,0 +1,13 @@
+Trace dos caminhos (cópia instrumentada do original)
+id    | caminho esperado          | caminho observado         | situação | cenário
+C1    | 1-2-3-8                   | 1-2-3-8                   | CONFERE  | consultarQuantidade: estoque.csv vazio
+C2    | 1-2-7-8                   | 1-2-7-8                   | CONFERE  | consultarQuantidade: estoque.csv inexistente
+C3    | 1-2-3-7-8                 | 1-2-3-7-8                 | CONFERE  | consultarQuantidade: IOException em readLine (leitor falso)
+C4    | 1-2-3-4-5-6-8             | 1-2-3-4-5-6-8             | CONFERE  | consultarQuantidade: código na 1ª linha
+C5    | 1-2-3-4-5-3-4-5-6-8       | 1-2-3-4-5-3-4-5-6-8       | CONFERE  | consultarQuantidade: código na 2ª linha
+C1+C5 | 1-2-3-4-5-3-4-5-3-8       | 1-2-3-4-5-3-4-5-3-8       | CONFERE  | consultarQuantidade: código inexistente (laço até EOF)
+C4x   | 1-2-3-4-5-6               | 1-2-3-4-5-6               | CONFERE  | consultarQuantidade: linha sem ';' (exceção no nó 6)
+S1    | 1-2-3-4-5-8               | 1-2-3-4-5-8               | CONFERE  | registrarSaida: saldo suficiente, escrita ok
+S2    | 1-2-7-8                   | 1-2-7-8                   | CONFERE  | registrarSaida: saldo insuficiente
+S3    | 1-2-3-6-7-8               | 1-2-3-6-7-8               | CONFERE  | registrarSaida: IOException ao abrir movimentacoes.txt
+S4    | 1-2-3-4-6-7-8             | 1-2-3-4-6-7-8             | CONFERE  | registrarSaida: IOException na escrita (/dev/full, Linux)

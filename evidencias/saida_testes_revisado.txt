@@ -1,0 +1,77 @@
+==== SUITE: REVISADO ====
+Java 21.0.13.1 | Linux amd64 | diretório de trabalho: area_de_teste
+
+[CT01] PASSOU        consultarQuantidade | C1: estoque.csv existe e está vazio (EOF imediato)
+       esperado : 0
+       observado: 0
+[CT02] PASSOU        consultarQuantidade | C4: código encontrado na 1ª linha (break)
+       esperado : 10
+       observado: 10
+[CT03] PASSOU        consultarQuantidade | C5: código encontrado na 2ª linha (uma volta do laço)
+       esperado : 25
+       observado: 25
+[CT04] PASSOU        consultarQuantidade | C1+C5: código inexistente (laço percorre tudo e sai por EOF)
+       esperado : 0
+       observado: 0
+[CT05] PASSOU        consultarQuantidade | C2: estoque.csv inexistente (FileNotFoundException)
+       esperado : exceção EstoqueException
+       observado: exceção EstoqueException
+[CT06] PASSOU        consultarQuantidade | C3: IOException durante readLine (leitor falso)
+       esperado : exceção EstoqueException
+       observado: exceção EstoqueException
+[CT07] PASSOU        consultarQuantidade | linha sem ';' ('A001'): nó 6 acessa colunas[1] inexistente
+       esperado : exceção EstoqueException
+       observado: exceção EstoqueException
+[CT08] PASSOU        consultarQuantidade | quantidade não numérica ('A001;abc'): parseInt falha
+       esperado : exceção EstoqueException
+       observado: exceção EstoqueException
+[CT09] PASSOU        consultarQuantidade | entrada inválida: código null
+       esperado : exceção IllegalArgumentException
+       observado: exceção IllegalArgumentException
+[CT10] PASSOU        consultarQuantidade | C5: linha em branco entre produtos é ignorada
+       esperado : 5
+       observado: 5
+[CT11] PASSOU        consultarQuantidade | limite: quantidade negativa no arquivo ('A001;-5')
+       esperado : exceção EstoqueException
+       observado: exceção EstoqueException
+[CT12] PASSOU        consultarQuantidade | recursos: 300 consultas não podem deixar arquivos abertos (Linux)
+       esperado : crescimento de descritores <= 5
+       observado: crescimento de descritores = 0
+[CT13] PASSOU        registrarSaida | S1: saldo suficiente — retorna true E grava a movimentação no arquivo
+       esperado : retorno=true; movimentacoes.txt="A001;3\n"; ultima=A001
+       observado: retorno=true; movimentacoes.txt="A001;3\n"; ultima=A001
+[CT14] PASSOU        registrarSaida | S1 + C5: após a saída o saldo do produto deve baixar no estoque.csv
+       esperado : saida=true; B002=22; A001=10
+       observado: saida=true; B002=22; A001=10
+[CT15] PASSOU        registrarSaida | S2: saldo insuficiente (11 > 10) — false, sem registro, ultimaMovimentacao intacta
+       esperado : retorno=false; ultima=""; movimentacoes.txt=<inexistente>
+       observado: retorno=false; ultima=""; movimentacoes.txt=<inexistente>
+[CT16] PASSOU        registrarSaida | S1, limite: quantidade igual ao saldo (10 = 10) é aceita
+       esperado : true
+       observado: true
+[CT17] PASSOU        registrarSaida | limite inválido: quantidade = 0
+       esperado : exceção IllegalArgumentException
+       observado: exceção IllegalArgumentException
+[CT18] PASSOU        registrarSaida | entrada inválida: quantidade negativa (-5)
+       esperado : exceção IllegalArgumentException
+       observado: exceção IllegalArgumentException
+[CT19] PASSOU        registrarSaida | entrada inválida: código null
+       esperado : exceção IllegalArgumentException
+       observado: exceção IllegalArgumentException
+[CT20] PASSOU        registrarSaida | entrada inválida: código com ';' ('A001;9') — risco de forjar linhas do CSV/log
+       esperado : exceção IllegalArgumentException
+       observado: exceção IllegalArgumentException
+[CT21] PASSOU        registrarSaida | S3: IOException ao abrir movimentacoes.txt (é um diretório)
+       esperado : exceção EstoqueException
+       observado: exceção EstoqueException
+[CT22] PASSOU        registrarSaida | S4: IOException na escrita (disco cheio simulado com /dev/full, Linux)
+       esperado : exceção EstoqueException
+       observado: exceção EstoqueException
+[CT23] PASSOU        registrarSaida | interação C2→S2: estoque.csv inexistente não pode virar 'saldo insuficiente'
+       esperado : exceção EstoqueException
+       observado: exceção EstoqueException
+[CT24] PASSOU        registrarSaida | duas saídas seguidas (3 e 8) com saldo 10: a segunda deve ser recusada
+       esperado : primeira=true; segunda=false
+       observado: primeira=true; segunda=false
+
+RESUMO (REVISADO): 24 PASSOU | 0 FALHOU | 0 NAO_EXECUTADO | 0 PULADO | 0 ERRO_DO_EXECUTOR

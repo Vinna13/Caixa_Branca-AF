@@ -1,0 +1,4 @@
+build/
+testes/area_de_teste/
+__pycache__/
+*.class

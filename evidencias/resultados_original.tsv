@@ -1,0 +1,25 @@
+id	metodo	descricao	situacao	esperado	observado
+CT01	consultarQuantidade	C1: estoque.csv existe e está vazio (EOF imediato)	PASSOU	0	0
+CT02	consultarQuantidade	C4: código encontrado na 1ª linha (break)	PASSOU	10	10
+CT03	consultarQuantidade	C5: código encontrado na 2ª linha (uma volta do laço)	PASSOU	25	25
+CT04	consultarQuantidade	C1+C5: código inexistente (laço percorre tudo e sai por EOF)	PASSOU	0	0
+CT05	consultarQuantidade	C2: estoque.csv inexistente (FileNotFoundException)	FALHOU	exceção EstoqueException	0
+CT06	consultarQuantidade	C3: IOException durante readLine (leitor falso)	NAO_EXECUTADO	exceção EstoqueException	caminho C3 não executável no original: FileReader/BufferedReader são criados dentro do método, com caminho fixo; não há como injetar um leitor que falhe
+CT07	consultarQuantidade	linha sem ';' ('A001'): nó 6 acessa colunas[1] inexistente	FALHOU	exceção EstoqueException	exceção ArrayIndexOutOfBoundsException
+CT08	consultarQuantidade	quantidade não numérica ('A001;abc'): parseInt falha	FALHOU	exceção EstoqueException	exceção NumberFormatException
+CT09	consultarQuantidade	entrada inválida: código null	FALHOU	exceção IllegalArgumentException	0
+CT10	consultarQuantidade	C5: linha em branco entre produtos é ignorada	PASSOU	5	5
+CT11	consultarQuantidade	limite: quantidade negativa no arquivo ('A001;-5')	FALHOU	exceção EstoqueException	-5
+CT12	consultarQuantidade	recursos: 300 consultas não podem deixar arquivos abertos (Linux)	FALHOU	crescimento de descritores <= 5	crescimento de descritores = 300
+CT13	registrarSaida	S1: saldo suficiente — retorna true E grava a movimentação no arquivo	FALHOU	retorno=true; movimentacoes.txt="A001;3\n"; ultima=A001	retorno=true; movimentacoes.txt=""; ultima=A001
+CT14	registrarSaida	S1 + C5: após a saída o saldo do produto deve baixar no estoque.csv	FALHOU	saida=true; B002=22; A001=10	saida=true; B002=25; A001=10
+CT15	registrarSaida	S2: saldo insuficiente (11 > 10) — false, sem registro, ultimaMovimentacao intacta	PASSOU	retorno=false; ultima=""; movimentacoes.txt=<inexistente>	retorno=false; ultima=""; movimentacoes.txt=<inexistente>
+CT16	registrarSaida	S1, limite: quantidade igual ao saldo (10 = 10) é aceita	PASSOU	true	true
+CT17	registrarSaida	limite inválido: quantidade = 0	FALHOU	exceção IllegalArgumentException	true
+CT18	registrarSaida	entrada inválida: quantidade negativa (-5)	FALHOU	exceção IllegalArgumentException	true
+CT19	registrarSaida	entrada inválida: código null	FALHOU	exceção IllegalArgumentException	false
+CT20	registrarSaida	entrada inválida: código com ';' ('A001;9') — risco de forjar linhas do CSV/log	FALHOU	exceção IllegalArgumentException	false
+CT21	registrarSaida	S3: IOException ao abrir movimentacoes.txt (é um diretório)	FALHOU	exceção EstoqueException	false
+CT22	registrarSaida	S4: IOException na escrita (disco cheio simulado com /dev/full, Linux)	FALHOU	exceção EstoqueException	false
+CT23	registrarSaida	interação C2→S2: estoque.csv inexistente não pode virar 'saldo insuficiente'	FALHOU	exceção EstoqueException	false
+CT24	registrarSaida	duas saídas seguidas (3 e 8) com saldo 10: a segunda deve ser recusada	FALHOU	primeira=true; segunda=false	primeira=true; segunda=true
